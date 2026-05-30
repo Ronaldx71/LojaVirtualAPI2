@@ -22,7 +22,31 @@
 </div>
 
 <script>
-    // O código das funções vai entrar aqui no próximo passo
+    // Função para pegar o parâmetro 'id' que veio na URL
+         function obterIdDaUrl() {
+             const parametros = new URLSearchParams(window.location.search);
+             return parametros.get('id');
+         }
+
+         // Busca os dados do produto específico na API
+         async function carregarDetalhes() {
+             const id = obterIdDaUrl();
+             if (!id) {
+                 document.getElementById('detalhe-produto').innerHTML = "<p>Produto não encontrado.</p>";
+                 return;
+             }
+
+             try {
+                 // Rota concatenando o ID do produto para trazer só ele
+                 const resposta = await fetch(`https://dummyjson.com/products/${id}`);
+                 const produto = await resposta.json();
+
+                 exibirDetalhes(produto);
+             } catch (erro) {
+                 console.error("Erro ao buscar detalhes:", erro);
+                 document.getElementById('detalhe-produto').innerHTML = "<p>Erro ao carregar detalhes do produto.</p>";
+             }
+         }
 </script>
 </body>
 </html>
