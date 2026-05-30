@@ -1,20 +1,32 @@
-package com.solucoesronaldoxavier.lojavirtualapi
+package com.exemplo.lojavirtualapi
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        // 1. Cria o componente WebView (o navegador interno do App)
+        val myWebView = WebView(this)
+        setContentView(myWebView)
+
+        // 2. IMPORTANTE: Ativa o JavaScript, pois nossas telas usam funções JS para buscar a API
+        myWebView.settings.javaScriptEnabled = true
+        myWebView.settings.domStorageEnabled = true // Permite armazenamento local se necessário
+
+        // 3. Garante que os links clicados abram dentro do próprio app, e não no Chrome do celular
+        myWebView.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                return false // Deixa o WebView carregar a URL internamente
+            }
         }
+
+        // 4. Carrega o arquivo HTML de listagem que criamos na pasta assets
+        myWebView.loadUrl("file:///android_asset/index.html")
     }
 }
