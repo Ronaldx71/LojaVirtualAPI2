@@ -1,4 +1,4 @@
-package com.exemplo.lojavirtualapi
+package com.exemplo.lojavirtualapi2
 
 import android.os.Bundle
 import android.webkit.WebResourceRequest
