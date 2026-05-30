@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual API - Produtos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        h1 { text-align: center; color: #333; }
+        #lista-produtos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .produto-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; cursor: pointer; transition: 0.2s; }
+        .produto-card:hover { transform: scale(1.02); }
+        .produto-card img { max-width: 100%; height: 150px; object-fit: contain; }
+        .produto-card h3 { font-size: 16px; margin: 10px 0; color: #444; }
+        .produto-card p { color: #28a745; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<h1>Lista de Produtos</h1>
+<div id="lista-produtos"></div>
+
+<script>
+    // Busca os produtos da API DummyJSON
+    async function carregarProdutos() {
+        try {
+            const url = 'https://dummyjson.com/products'; // Rota indicada no desafio
+            const resposta = await fetch(url);
+            const dados = await resposta.json();
+
+            exibirProdutos(dados.products);
+        } catch (erro) {
+            console.error("Erro ao buscar produtos:", erro);
+            document.getElementById('lista-produtos').innerHTML = "<p>Erro ao carregar produtos.</p>";
+        }
+    }
+
+    // Monta o HTML de cada produto na tela
+    function exibirProdutos(produtos) {
+        const container = document.getElementById('lista-produtos');
+        container.innerHTML = "";
+
+        produtos.forEach(produto => {
+            const card = document.createElement('div');
+            card.className = 'produto-card';
+            card.onclick = () => irParaDetalhes(produto.id);
+
+            card.innerHTML = `
+                <img src="${produto.thumbnail}" alt="${produto.title}">
+                <h3>${produto.title}</h3>
+                <p>R$ ${produto.price.toFixed(2)}</p>
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    // Navega para a tela de detalhes passando o ID por parâmetro
+    function irParaDetalhes(id) {
+        window.location.href = `detalhes.html?id=${id}`;
+    }
+
+    // Executa ao carregar a página
+    window.onload = carregarProdutos;
+</script>
+</body>
+</html>
