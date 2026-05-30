@@ -47,6 +47,23 @@
                  document.getElementById('detalhe-produto').innerHTML = "<p>Erro ao carregar detalhes do produto.</p>";
              }
          }
+
+    // Injeta os dados do produto dinamicamente no HTML
+        function exibirDetalhes(produto) {
+            const container = document.getElementById('detalhe-produto');
+
+            container.innerHTML = `
+                <img src="${produto.thumbnail}" alt="${produto.title}">
+                <h1>${produto.title}</h1>
+                <p class="preco">R$ ${produto.price.toFixed(2)}</p>
+                <p class="descricao">${produto.description}</p>
+                <a href="index.html" class="btn-voltar">Voltar para a Loja</a>
+            `;
+        }
+
+        // Executa automaticamente ao abrir a página
+        window.onload = carregarDetalhes;
+
 </script>
 </body>
 </html>
